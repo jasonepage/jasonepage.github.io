@@ -730,65 +730,83 @@ body {
   margin-bottom: 16px;
 }
 
-.app-banner-link {
-  display: block;
-  margin: -16px -16px 14px;
+[hidden] {
+  display: none !important;
 }
 
-.app-banner {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1280 / 549;
-  object-fit: cover;
-  border-radius: 15px 15px 0 0;
-  background-color: rgba(255, 255, 255, 0.06);
+.json-card {
+  font: 0.85rem/1.55 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  overflow-wrap: anywhere;
 }
 
-.app-head {
+.json-card .ln {
+  padding-left: calc(var(--d) * 2ch);
+}
+
+.json-card .k {
+  color: #9cdcfe;
+}
+
+.json-card .s {
+  color: #ce9178;
+}
+
+.json-card a.s {
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+
+.json-card a.s:hover {
+  text-decoration-style: solid;
+}
+
+.json-card .n,
+.json-card .p {
+  color: #b5cea8;
+}
+
+#json-tools {
   display: flex;
-  align-items: center;
-  gap: 12px;
+  gap: 10px;
+  max-width: 675px;
+  margin: -12px auto 0;
+  padding: 0 10px;
+  box-sizing: border-box;
 }
 
-.app-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 11px;
-  flex: none;
-}
-
-.app-icon-fallback {
-  display: grid;
-  place-items: center;
-  font-size: 22px;
-  background-color: rgba(255, 255, 255, 0.1);
-}
-
-.app-name {
+.link.tool {
+  flex: 1;
   margin: 0;
-  font-size: 1.15rem;
-  font-weight: bold;
+  font: 0.9rem ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  cursor: pointer;
 }
 
-.app-desc {
-  margin: 10px 0 14px;
-  font-size: 0.95rem;
-  line-height: 1.45;
-  opacity: 0.85;
+.raw-json {
+  color: var(--accentColor);
+  font: 0.8rem/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  width: calc(100% - 20px);
+  max-width: 655px;
+  margin: 30px auto;
+  padding: 16px;
+  box-sizing: border-box;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
 }
 
 .shots-toggle summary {
   cursor: pointer;
   width: fit-content;
-  font: 0.8rem ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  color: var(--accentColor);
-  opacity: 0.7;
-  margin-bottom: 10px;
 }
 
-.shots-toggle summary:hover {
-  opacity: 1;
+.shots-toggle summary:hover .k {
+  text-decoration: underline;
+}
+
+.shots-toggle[open] .shots {
+  margin: 10px 0 4px;
 }
 
 .shots {
@@ -819,36 +837,6 @@ body {
   .shots {
     grid-auto-columns: 42%;
   }
-}
-
-.app-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 14px;
-}
-
-.pill {
-  color: var(--accentColor);
-  border: 1.5px solid var(--accentColor);
-  border-radius: 999px;
-  padding: 6px 14px;
-  font-size: 0.9rem;
-  text-decoration: none;
-  transition: background-color 0.25s ease, color 0.25s ease;
-  -webkit-tap-highlight-color: transparent;
-}
-
-@media (hover: hover) {
-  .pill:hover {
-    background-color: var(--accentColor);
-    color: var(--bgColor);
-  }
-}
-
-.pill:active {
-  background-color: var(--accentColor);
-  color: var(--bgColor);
 }
 
 #footer a {
