@@ -66,16 +66,15 @@
     raw.hidden = !showRaw;
     pretty.hidden = showRaw;
     toggle.setAttribute("aria-pressed", String(showRaw));
-    toggle.lastChild.textContent = showRaw ? " view pretty" : " view raw";
+    toggle.textContent = showRaw ? '"view pretty"' : '"view raw"';
   });
 
   copy.addEventListener("click", function () {
-    var label = copy.lastChild;
     navigator.clipboard.writeText(raw.textContent).then(
-      function () { label.textContent = " copied!"; },
-      function () { label.textContent = " copy failed"; }
+      function () { copy.textContent = '"copied!"'; },
+      function () { copy.textContent = '"copy failed"'; }
     ).then(function () {
-      setTimeout(function () { label.textContent = " copy as JSON"; }, 1500);
+      setTimeout(function () { copy.textContent = '"copy as JSON"'; }, 1500);
     });
   });
 })();

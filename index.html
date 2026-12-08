@@ -26,14 +26,6 @@
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2344222b'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Karla, sans-serif' font-size='30' font-weight='700' fill='%23ffffff'%3E%7B%7D%3C/text%3E%3C/svg%3E"
     />
 
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-      integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-    />
-
     <link rel="stylesheet" href="style.css" />
   </head>
 
@@ -51,31 +43,20 @@
       />
     </a>
 
-    <pre id="userName"><code>{
+    <pre id="userName" class="json-block"><code>{
   <span class="k">"name"</span>: <span class="s">"JSON Page"</span>,
   <span class="k">"role"</span>: <span class="s">"Software Engineer"</span>,
   <span class="k">"parse_error"</span>: <span class="s">"did you mean Jason?"</span>
 }</code></pre>
 
-    <div id="links">
-      <a class="link" href="https://github.com/jasonepage" target="_blank" rel="noopener">
-        <i class="fa-brands fa-github"></i> Github
-      </a>
+    <p class="pun-note">Yes, it's meant to look like code. JSON is a data format, and JSON Page is a pun on my name. Underlined text opens, and &#9656; shows screenshots.</p>
 
-      <a
-        class="link"
-        href="https://www.linkedin.com/in/jason-page-b244b9233/"
-        target="_blank"
-        rel="noopener"
-      >
-        <i class="fa-brands fa-linkedin"></i> Linkedin
-      </a>
-    </div>
+    <pre id="links" class="json-block"><code>{
+  <span class="k">"github"</span>: <a class="s" href="https://github.com/jasonepage" target="_blank" rel="noopener">"github.com/jasonepage"</a>,
+  <span class="k">"linkedin"</span>: <a class="s" href="https://www.linkedin.com/in/jason-page-b244b9233/" target="_blank" rel="noopener">"linkedin.com/in/jason-page-b244b9233"</a>
+}</code></pre>
 
-    <div id="json-tools" hidden>
-      <button type="button" class="link tool" id="copy-json"><i class="fa-regular fa-copy"></i> copy as JSON</button>
-      <button type="button" class="link tool" id="toggle-raw" aria-pressed="false"><i class="fa-solid fa-code"></i> view raw</button>
-    </div>
+    <pre id="json-tools" class="json-block" hidden><code>[<button type="button" class="s" id="copy-json">"copy as JSON"</button>, <button type="button" class="s" id="toggle-raw" aria-pressed="false">"view raw"</button>]</code></pre>
 
     <div id="pretty" hidden>
       <div class="section-label">"apps": [ ]</div>
