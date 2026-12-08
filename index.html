@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Jason Page · Software Engineer</title>
+    <title>{ "JSON Page" } · Software Engineer</title>
 
     <meta name="description" content="Jason Page, software engineer and iOS developer. Apps: Seal, Nanitch, Wick, MakMak, Pawl, Sokobop, Progressive Gin, Foolproof, Illahee, and Birthed." />
     <meta name="author" content="Jason Page" />
@@ -23,7 +23,7 @@
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2344222b'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Karla, sans-serif' font-size='32' font-weight='700' fill='%23ffffff'%3EJP%3C/text%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2344222b'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Karla, sans-serif' font-size='30' font-weight='700' fill='%23ffffff'%3E%7B%7D%3C/text%3E%3C/svg%3E"
     />
 
     <link
@@ -51,7 +51,11 @@
       />
     </a>
 
-    <div id="userName">Jason Page</div>
+    <pre id="userName"><code>{
+  <span class="k">"name"</span>: <span class="s">"JSON Page"</span>,
+  <span class="k">"role"</span>: <span class="s">"Software Engineer"</span>,
+  <span class="k">"parse_error"</span>: <span class="s">"did you mean Jason?"</span>
+}</code></pre>
 
     <div id="links">
       <a class="link" href="https://github.com/jasonepage" target="_blank" rel="noopener">
@@ -68,18 +72,21 @@
       </a>
     </div>
 
-    <div class="section-label">Apps</div>
+    <div class="section-label">"apps": [ ]</div>
 
     <main class="apps">
       <article class="app-card">
         <a class="app-banner-link" href="https://sealmessenger.com/" target="_blank" rel="noopener"><img class="app-banner" src="img/seal/header-v2.webp" alt="Seal header" width="1280" height="549" loading="lazy" decoding="async"></a>
         <div class="app-head"><img class="app-icon" src="img/seal/icon-v2.webp" alt="" width="48" height="48"><h2 class="app-name">Seal</h2></div>
         <p class="app-desc">Seal messages and records that only the people you choose can open later, protected by passkeys, Face ID, or a hardware security key.</p>
-        <div class="shots">
+        <details class="shots-toggle">
+          <summary>"screenshots": [3]</summary>
+          <div class="shots">
           <img src="img/seal/1.webp" alt="Seal: Envelopes written for different people" width="600" height="1304" loading="lazy" decoding="async">
           <img src="img/seal/2.webp" alt="Seal: Key holders who must combine their keys before anything opens" width="600" height="1304" loading="lazy" decoding="async">
           <img src="img/seal/3.webp" alt="Seal: What a recipient sees after release, with secrets behind Face ID" width="600" height="1304" loading="lazy" decoding="async">
         </div>
+        </details>
         <div class="app-links">
           <a class="pill" href="https://apps.apple.com/us/app/seal-digital-legacy-vault/id6779471126" target="_blank" rel="noopener"><i class="fa-brands fa-apple"></i> App Store</a>
           <a class="pill" href="https://sealmessenger.com/" target="_blank" rel="noopener"><i class="fa-solid fa-globe"></i> Web</a>
@@ -89,10 +96,13 @@
         <a class="app-banner-link" href="https://nanitch.com" target="_blank" rel="noopener"><img class="app-banner" src="img/nanitch/header-quests-v2.webp" alt="Nanitch: Find your next side quest" width="1280" height="549" loading="lazy" decoding="async"></a>
         <div class="app-head"><img class="app-icon" src="img/nanitch/icon-duck.webp" alt="" width="48" height="48"><h2 class="app-name">Nanitch</h2></div>
         <p class="app-desc">Side quests for real life. Find a quest near you or make one, at hot springs, saunas, beaches and other real places. On the web and iPhone.</p>
-        <div class="shots">
+        <details class="shots-toggle">
+          <summary>"screenshots": [2]</summary>
+          <div class="shots">
           <img src="img/nanitch/1.webp" alt="Nanitch: Map of spots around the San Francisco Bay Area" width="600" height="1304" loading="lazy" decoding="async">
           <img src="img/nanitch/2.webp" alt="Nanitch: Today screen with spots near you and their status" width="600" height="1304" loading="lazy" decoding="async">
         </div>
+        </details>
         <div class="app-links">
           <a class="pill" href="https://apps.apple.com/app/id6795645844" target="_blank" rel="noopener"><i class="fa-brands fa-apple"></i> App Store</a>
           <a class="pill" href="https://nanitch.com" target="_blank" rel="noopener"><i class="fa-solid fa-map-location-dot"></i> Map on Web</a>
@@ -102,11 +112,14 @@
         <a class="app-banner-link" href="https://guesswick.com" target="_blank" rel="noopener"><img class="app-banner" src="img/wick/header-v3.webp" alt="Wick header" width="1280" height="549" loading="lazy" decoding="async"></a>
         <div class="app-head"><img class="app-icon" src="img/wick/icon-v3.webp" alt="" width="48" height="48"><h2 class="app-name">Wick</h2></div>
         <p class="app-desc">Race against others to reveal the Secret Word! Ask Wick 20 questions or guess by the meaning. Play on iPhone or on the web.</p>
-        <div class="shots">
+        <details class="shots-toggle">
+          <summary>"screenshots": [3]</summary>
+          <div class="shots">
           <img src="img/wick/1-v2.webp" alt="Wick: Practice, guess a word or ask Wick a yes or no question" width="600" height="1304" loading="lazy" decoding="async">
           <img src="img/wick/2-v2.webp" alt="Wick: Solved screen with the streak and share buttons" width="600" height="1304" loading="lazy" decoding="async">
           <img src="img/wick/3-v2.webp" alt="Wick: Race, Quick Match or invite a friend to guess the same word" width="600" height="1304" loading="lazy" decoding="async">
         </div>
+        </details>
         <div class="app-links">
           <a class="pill" href="https://apps.apple.com/app/id6777743483" target="_blank" rel="noopener"><i class="fa-brands fa-apple"></i> App Store</a>
           <a class="pill" href="https://guesswick.com" target="_blank" rel="noopener"><i class="fa-solid fa-globe"></i> Play on Web</a>
@@ -116,11 +129,14 @@
         <a class="app-banner-link" href="https://makmak.app" target="_blank" rel="noopener"><img class="app-banner" src="img/makmak/header.webp" alt="MakMak header" width="1280" height="549" loading="lazy" decoding="async"></a>
         <div class="app-head"><img class="app-icon" src="img/makmak/icon.webp" alt="" width="48" height="48"><h2 class="app-name">MakMak</h2></div>
         <p class="app-desc">Save recipes from any link, photo, or video, then plan your meals and turn them into one grocery list.</p>
-        <div class="shots">
+        <details class="shots-toggle">
+          <summary>"screenshots": [3]</summary>
+          <div class="shots">
           <img src="img/makmak/1.webp" alt="MakMak: Recipe library with food photos" width="600" height="1304" loading="lazy" decoding="async">
           <img src="img/makmak/2.webp" alt="MakMak: Add a recipe from a link, camera, photos, or files" width="600" height="1304" loading="lazy" decoding="async">
           <img src="img/makmak/3.webp" alt="MakMak: Grocery list built from the meal plan" width="600" height="1304" loading="lazy" decoding="async">
         </div>
+        </details>
         <div class="app-links">
           <a class="pill" href="https://apps.apple.com/app/makmak-save-any-recipe/id6782430587" target="_blank" rel="noopener"><i class="fa-brands fa-apple"></i> App Store</a>
           <a class="pill" href="https://makmak.app" target="_blank" rel="noopener"><i class="fa-solid fa-globe"></i> Web</a>
@@ -130,11 +146,14 @@
         <a class="app-banner-link" href="https://getpawl.com/" target="_blank" rel="noopener"><img class="app-banner" src="img/pawl/header-v2.webp" alt="Pawl header" width="1280" height="549" loading="lazy" decoding="async"></a>
         <div class="app-head"><img class="app-icon" src="img/pawl/icon-v2.webp" alt="" width="48" height="48"><h2 class="app-name">Pawl</h2></div>
         <p class="app-desc">An app blocker with a key you give away. Block any app or website, and opening one takes a tap of your security key and a 15 minute wait.</p>
-        <div class="shots">
+        <details class="shots-toggle">
+          <summary>"screenshots": [3]</summary>
+          <div class="shots">
           <img src="img/pawl/1-v2.webp" alt="Pawl: first screen, Pawl locks apps until you tap a small key" width="600" height="1304" loading="lazy" decoding="async">
           <img src="img/pawl/2-v2.webp" alt="Pawl: Unlock screen showing apps are blocked and Tap to unlock" width="600" height="1304" loading="lazy" decoding="async">
           <img src="img/pawl/3-v2.webp" alt="Pawl: Unlocking soon, a 15 minute countdown before apps open" width="600" height="1304" loading="lazy" decoding="async">
         </div>
+        </details>
         <div class="app-links">
           <a class="pill" href="https://apps.apple.com/us/app/pawl-commitment-lock/id6783119309" target="_blank" rel="noopener"><i class="fa-brands fa-apple"></i> App Store</a>
           <a class="pill" href="https://getpawl.com/" target="_blank" rel="noopener"><i class="fa-solid fa-globe"></i> Web</a>
@@ -144,11 +163,14 @@
         <a class="app-banner-link" href="https://stargazer-web-api.onrender.com/" target="_blank" rel="noopener"><img class="app-banner" src="img/stargazer/header.webp" alt="Sokobop — push every box onto a goal" width="1280" height="549" loading="lazy" decoding="async"></a>
         <div class="app-head"><img class="app-icon" src="img/stargazer/icon.webp" alt="" width="48" height="48"><h2 class="app-name">Sokobop</h2></div>
         <p class="app-desc">A punchy Sokoban game starring Bop, a walking package with terrible spatial awareness. Play handcrafted rooms, take the daily challenge, or build and share your own.</p>
-        <div class="shots">
+        <details class="shots-toggle">
+          <summary>"screenshots": [3]</summary>
+          <div class="shots">
           <img src="img/stargazer/1.webp" alt="Sokobop daily push puzzle" width="600" height="1304" loading="lazy" decoding="async">
           <img src="img/stargazer/2.webp" alt="Sokobop room map" width="600" height="1304" loading="lazy" decoding="async">
           <img src="img/stargazer/3.webp" alt="Sokobop community levels and level maker" width="600" height="1304" loading="lazy" decoding="async">
         </div>
+        </details>
         <div class="app-links">
           <a class="pill" href="https://apps.apple.com/app/id6784056264" target="_blank" rel="noopener"><i class="fa-brands fa-apple"></i> App Store</a>
           <a class="pill" href="https://stargazer-web-api.onrender.com/" target="_blank" rel="noopener"><i class="fa-solid fa-globe"></i> Play on Web</a>
@@ -158,11 +180,14 @@
         <a class="app-banner-link" href="https://progressivegin.com/" target="_blank" rel="noopener"><img class="app-banner" src="img/progressivegin/header-v3.webp" alt="Progressive Gin header" width="1280" height="549" loading="lazy" decoding="async"></a>
         <div class="app-head"><img class="app-icon" src="img/progressivegin/icon-v3.webp" alt="" width="48" height="48"><h2 class="app-name">Progressive Gin</h2></div>
         <p class="app-desc">Progressive Rummy: seven rounds that get harder, against computer players. Offline, no ads.</p>
-        <div class="shots">
+        <details class="shots-toggle">
+          <summary>"screenshots": [3]</summary>
+          <div class="shots">
           <img src="img/progressivegin/1-v2.webp" alt="Progressive Gin: Home screen with Rose, pick your opponents and Deal Me In" width="600" height="1304" loading="lazy" decoding="async">
           <img src="img/progressivegin/2-v2.webp" alt="Progressive Gin: the table, with Rose asking to Buy the top card" width="600" height="1304" loading="lazy" decoding="async">
           <img src="img/progressivegin/3-v2.webp" alt="Progressive Gin: Round 1 complete, scores and the next goal" width="600" height="1304" loading="lazy" decoding="async">
         </div>
+        </details>
         <div class="app-links">
           <a class="pill" href="https://apps.apple.com/us/app/progressive-gin/id6779775743" target="_blank" rel="noopener"><i class="fa-brands fa-apple"></i> App Store</a>
           <a class="pill" href="https://progressivegin.com/" target="_blank" rel="noopener"><i class="fa-solid fa-globe"></i> Web</a>
@@ -177,7 +202,7 @@
       </article>
     </main>
 
-    <div class="section-label">In beta</div>
+    <div class="section-label">"in_beta": [ ]</div>
 
     <div class="apps">
       <article class="app-card">

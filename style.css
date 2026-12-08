@@ -40,14 +40,24 @@ body {
 
 #userName {
   color: var(--accentColor);
-  font-size: 1rem;
-  font-weight: bold;
-  line-height: 1.25;
-  display: block;
-  font-family: var(--font);
-  width: 100%;
-  text-align: center;
-  text-decoration: none;
+  font: 0.95rem/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  width: fit-content;
+  max-width: calc(100% - 32px);
+  margin: 0 auto;
+  padding: 14px 18px;
+  text-align: left;
+  white-space: pre-wrap;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+}
+
+#userName .k {
+  color: #9cdcfe;
+}
+
+#userName .s {
+  color: #ce9178;
 }
 
 #links {
@@ -91,8 +101,7 @@ body {
   color: var(--accentColor);
   font-size: 0.85rem;
   font-weight: bold;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   text-align: center;
   opacity: 0.7;
   margin: 30px auto 12px;
@@ -767,6 +776,19 @@ body {
   font-size: 0.95rem;
   line-height: 1.45;
   opacity: 0.85;
+}
+
+.shots-toggle summary {
+  cursor: pointer;
+  width: fit-content;
+  font: 0.8rem ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color: var(--accentColor);
+  opacity: 0.7;
+  margin-bottom: 10px;
+}
+
+.shots-toggle summary:hover {
+  opacity: 1;
 }
 
 .shots {
