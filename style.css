@@ -713,6 +713,16 @@ body {
   padding: 5px 0;
 }
 
+#rotate {
+  font: inherit;
+  color: #b5cea8;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+
 #pretty button[aria-current] {
   color: var(--accentColor);
   text-decoration-style: solid;

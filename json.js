@@ -65,19 +65,37 @@
   var pretty = document.getElementById("pretty");
 
   slides.innerHTML = apps.map(card).join("");
-  index.innerHTML = groups.map(function (id, g) {
+  index.innerHTML = groups.map(function (id) {
     return '<div><span class="k">"' + id + '"</span>: [' + data[id].map(function (app) {
       return '<button type="button" class="s">' + esc(JSON.stringify(app.name)) + "</button>";
-    }).join(", ") + "]" + (g < groups.length - 1 ? "," : "") + "</div>";
-  }).join("");
-  var buttons = Array.from(index.querySelectorAll("button"));
+    }).join(", ") + "],</div>";
+  }).join("") + '<div><span class="k">"auto_rotate"</span>: <button type="button" class="n" id="rotate" role="switch" aria-label="Auto rotate projects"></button></div>';
+  var buttons = Array.from(index.querySelectorAll("button.s"));
+  var toggle = document.getElementById("rotate");
   pretty.hidden = false;
   raw.hidden = true;
 
   var current = -1;
+  var elapsed = 0; // seconds the current project has been showing
+  var rotating;
+  function setRotating(on) {
+    rotating = on;
+    elapsed = 0;
+    toggle.textContent = String(on);
+    toggle.setAttribute("aria-checked", String(on));
+    position.setAttribute("aria-live", on ? "off" : "polite"); // don't announce every automatic move
+  }
+
+  // Projects with a video stay for its full length.
+  function dwell() {
+    var v = slides.children[current].querySelector("video");
+    return v ? Math.ceil(v.duration || 25) : 7;
+  }
+
   function setCurrent(i) {
     if (i === current) return;
     current = i;
+    elapsed = 0;
     buttons.forEach(function (b, n) {
       if (n === i) b.setAttribute("aria-current", "true");
       else b.removeAttribute("aria-current");
@@ -85,9 +103,15 @@
     position.textContent = JSON.stringify(apps[i].name) + " " + (i + 1) + "/" + apps.length;
   }
 
+  var moving = false; // go() is scrolling; a touch or wheel takes over
+  ["touchstart", "wheel"].forEach(function (type) {
+    slides.addEventListener(type, function () { moving = false; }, { passive: true });
+  });
   function go(i) {
     setCurrent((i + apps.length) % apps.length);
-    slides.scrollTo({ left: current * slides.clientWidth });
+    var left = current * slides.clientWidth;
+    moving = Math.abs(slides.scrollLeft - left) > 1;
+    slides.scrollTo({ left: left });
   }
 
   // Play whichever video is at least half on screen; people who ask for less motion press play themselves.
@@ -103,23 +127,49 @@
     watcher.observe(v);
   });
 
+  var onScreen = false;
+  new IntersectionObserver(function (entries) {
+    onScreen = entries[entries.length - 1].isIntersecting;
+  }, { threshold: 0.5 }).observe(slides);
+  setInterval(function () {
+    if (!rotating || !onScreen || document.hidden || slides.matches(":focus-within")) return;
+    if (++elapsed >= dwell()) go(current + 1);
+  }, 1000);
+  // A moving mouse means someone is reading or about to click: give them a few more seconds.
+  slides.addEventListener("mousemove", function () { elapsed = Math.min(elapsed, dwell() - 5); });
+  slides.addEventListener("click", function () { setRotating(false); });
+  toggle.addEventListener("click", function () { setRotating(!rotating); });
+
+  // Any deliberate move hands control to the visitor.
+  function take(i) {
+    setRotating(false);
+    go(i);
+  }
+
   // Swipes and tabbing scroll natively; update once the scroll settles so it can't fight go().
   var settle;
   slides.addEventListener("scroll", function () {
     clearTimeout(settle);
-    settle = setTimeout(function () { setCurrent(Math.round(slides.scrollLeft / slides.clientWidth)); }, 120);
+    settle = setTimeout(function () {
+      var i = Math.round(slides.scrollLeft / slides.clientWidth);
+      if (i === current) moving = false;
+      if (moving) return; // a pause partway through a long scroll, not a swipe
+      if (i !== current) setRotating(false);
+      setCurrent(i);
+    }, 120);
   });
 
-  buttons.forEach(function (b, i) { b.addEventListener("click", function () { go(i); }); });
-  document.getElementById("prev").addEventListener("click", function () { go(current - 1); });
-  document.getElementById("next").addEventListener("click", function () { go(current + 1); });
+  buttons.forEach(function (b, i) { b.addEventListener("click", function () { take(i); }); });
+  document.getElementById("prev").addEventListener("click", function () { take(current - 1); });
+  document.getElementById("next").addEventListener("click", function () { take(current + 1); });
   pretty.addEventListener("keydown", function (e) {
     if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
     if (e.target.tagName === "VIDEO" && e.target.readyState) return; // the player uses these keys to seek
     var to = { ArrowLeft: current - 1, ArrowRight: current + 1, Home: 0, End: apps.length - 1 }[e.key];
     if (to === undefined) return;
     e.preventDefault();
-    go(to);
+    take(to);
   });
   setCurrent(0);
+  setRotating(!calm.matches);
 })();

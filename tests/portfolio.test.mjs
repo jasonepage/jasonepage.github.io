@@ -55,16 +55,21 @@ test("carousel moves by button, index, keyboard and scroll", { skip }, () => {
       const key = (k, o) => $("slides").dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, ...o }));
       const log = () => seen.push(document.querySelector("[aria-current]").textContent);
       $("slides").style.scrollBehavior = "auto";
+      const before = $("rotate").textContent;
       $("next").click(); log(); $("prev").click(); $("prev").click(); log();
       key("Home"); log(); key("ArrowRight"); key("ArrowRight"); log(); key("ArrowLeft", { altKey: true }); log();
       key("End"); log(); document.querySelectorAll("#project-index button")[3].click(); log();
+      $("slides").dispatchEvent(new Event("touchstart")); // a swipe
       $("slides").scrollLeft = $("slides").clientWidth * 5;
       await new Promise((r) => setTimeout(r, 500)); log();
       document.body.dataset.seen = seen.map((s) => JSON.parse(s)).join("|");
+      document.body.dataset.rotate = before + "|" + $("rotate").textContent;
     })()</script></body>`;
     writeFileSync(dir + "/t.html", html.replace("<head>", `<head><base href="${pathToFileURL(root)}">`).replace("</body>", () => script));
     const n = apps.map((a) => a.name);
-    assert.equal(render(dir + "/t.html").match(/data-seen="([^"]*)"/)?.[1], [n[1], n.at(-1), n[0], n[2], n[2], n.at(-1), n[3], n[5]].join("|"));
+    const dom = render(dir + "/t.html");
+    assert.match(dom, /data-rotate="(true|false)\|false"/); // moving by hand stops auto rotate
+    assert.equal(dom.match(/data-seen="([^"]*)"/)?.[1], [n[1], n.at(-1), n[0], n[2], n[2], n.at(-1), n[3], n[5]].join("|"));
   } finally {
     rmSync(dir, { recursive: true });
   }
