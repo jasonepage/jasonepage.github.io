@@ -43,11 +43,11 @@
       }).join("") + "</div>" + line(1, "]") + "</div>";
   }
 
-  // Metadata only: the full file waits for play, but clicking the picture works right away.
+  // Metadata only: the full file waits until the video is on screen. Browsers only autoplay muted video.
   function video(v) {
     return '<div class="shots-col">' + line(1, '<span class="k">"video"</span>: {') +
       '<div class="shots"><video src="' + esc(v.src) + '" poster="' + esc(v.poster) + '" aria-label="' + esc(v.alt) +
-      '" width="720" height="1280" controls playsinline preload="metadata"></video></div>' + line(1, "},") + "</div>";
+      '" width="720" height="1280" controls muted loop playsinline preload="metadata"></video></div>' + line(1, "},") + "</div>";
   }
 
   function card(app) {
@@ -78,7 +78,6 @@
   function setCurrent(i) {
     if (i === current) return;
     current = i;
-    slides.querySelectorAll("video").forEach(function (v) { v.pause(); });
     buttons.forEach(function (b, n) {
       if (n === i) b.setAttribute("aria-current", "true");
       else b.removeAttribute("aria-current");
@@ -90,6 +89,19 @@
     setCurrent((i + apps.length) % apps.length);
     slides.scrollTo({ left: current * slides.clientWidth });
   }
+
+  // Play whichever video is at least half on screen; people who ask for less motion press play themselves.
+  var calm = matchMedia("(prefers-reduced-motion: reduce)");
+  var watcher = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) e.target.pause();
+      else if (!calm.matches) e.target.play().catch(function () {}); // blocked, e.g. Low Power Mode: controls remain
+    });
+  }, { threshold: 0.5 });
+  slides.querySelectorAll("video").forEach(function (v) {
+    v.muted = true;
+    watcher.observe(v);
+  });
 
   // Swipes and tabbing scroll natively; update once the scroll settles so it can't fight go().
   var settle;

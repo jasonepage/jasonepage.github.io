@@ -41,6 +41,7 @@ test("rendered cards read as valid JSON with visible screenshots", { skip }, () 
     // Media carry no text, so the screenshots array reads as [] and the video as {}.
     assert.deepEqual(JSON.parse(unescape(card.replace(/<[^>]+>/g, ""))), { ...apps[i], ...(apps[i].video && { video: {} }), screenshots: [] });
     assert.equal(card.match(/<video src="([^"]+)"/)?.[1], apps[i].video?.src);
+    if (apps[i].video) assert.match(card, /<video[^>]* muted[^>]* loop[^>]* playsinline/);
     assert.deepEqual([...card.matchAll(/<img src="([^"]+)"/g)].map((m) => m[1]), apps[i].screenshots.map((s) => s.src));
     assert.doesNotMatch(card, /<details/);
   });
