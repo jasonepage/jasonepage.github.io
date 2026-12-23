@@ -25,13 +25,6 @@
   function entry(key, v, depth, comma) {
     var k = '<span class="k">' + esc(JSON.stringify(key)) + "</span>: ";
     var end = comma ? "," : "";
-    if (key === "screenshots" && v.length) {
-      var imgs = v.map(function (s) {
-        return '<img src="' + esc(s.src) + '" alt="' + esc(s.alt) + '" width="600" height="1304" loading="lazy" decoding="async">';
-      }).join("");
-      return '<details class="shots-toggle ln" style="--d:' + depth + '"><summary>' + k +
-        '<span class="p">[' + v.length + "]</span>" + end + '</summary><div class="shots">' + imgs + "</div></details>";
-    }
     if (Array.isArray(v)) return line(depth, k + "[" + v.map(scalar).join(", ") + "]" + end);
     if (v && typeof v === "object") {
       var keys = Object.keys(v);
@@ -42,39 +35,70 @@
     return line(depth, k + scalar(v) + end);
   }
 
-  function card(app, comma) {
-    var keys = Object.keys(app);
-    return '<article class="app-card json-card">' + line(0, "{") +
-      keys.map(function (k, i) { return entry(k, app[k], 1, i < keys.length - 1); }).join("") +
-      line(0, "}" + (comma ? "," : "")) + "</article>";
+  // The images are the array's elements, shown between its brackets.
+  function shots(list) {
+    return '<div class="shots-col">' + line(1, '<span class="k">"screenshots"</span>: [') +
+      '<div class="shots">' + list.map(function (s) {
+        return '<img src="' + esc(s.src) + '" alt="' + esc(s.alt) + '" width="600" height="1304" decoding="async">';
+      }).join("") + "</div>" + line(1, "]") + "</div>";
   }
 
-  ["apps", "in_beta"].forEach(function (id) {
-    var list = data[id];
-    document.getElementById(id).innerHTML = list.map(function (app, i) { return card(app, i < list.length - 1); }).join("");
-  });
+  function card(app) {
+    var keys = Object.keys(app).filter(function (k) { return k !== "screenshots"; });
+    return '<article class="app-card json-card" aria-label="' + esc(app.name) + '"><div>' + line(0, "{") +
+      keys.map(function (k) { return entry(k, app[k], 1, true); }).join("") + "</div>" +
+      shots(app.screenshots) + line(0, "}") + "</article>";
+  }
 
+  var groups = ["apps", "in_beta"];
+  var apps = data.apps.concat(data.in_beta);
+  var slides = document.getElementById("slides");
+  var index = document.getElementById("project-index");
+  var position = document.getElementById("position");
   var pretty = document.getElementById("pretty");
-  var toggle = document.getElementById("toggle-raw");
-  var copy = document.getElementById("copy-json");
+
+  slides.innerHTML = apps.map(card).join("");
+  index.innerHTML = groups.map(function (id, g) {
+    return '<div><span class="k">"' + id + '"</span>: [' + data[id].map(function (app) {
+      return '<button type="button" class="s">' + esc(JSON.stringify(app.name)) + "</button>";
+    }).join(", ") + "]" + (g < groups.length - 1 ? "," : "") + "</div>";
+  }).join("");
+  var buttons = Array.from(index.querySelectorAll("button"));
   pretty.hidden = false;
   raw.hidden = true;
-  document.getElementById("json-tools").hidden = false;
 
-  toggle.addEventListener("click", function () {
-    var showRaw = raw.hidden;
-    raw.hidden = !showRaw;
-    pretty.hidden = showRaw;
-    toggle.setAttribute("aria-pressed", String(showRaw));
-    toggle.textContent = showRaw ? '"view pretty"' : '"view raw"';
-  });
-
-  copy.addEventListener("click", function () {
-    navigator.clipboard.writeText(raw.textContent).then(
-      function () { copy.textContent = '"copied!"'; },
-      function () { copy.textContent = '"copy failed"'; }
-    ).then(function () {
-      setTimeout(function () { copy.textContent = '"copy as JSON"'; }, 1500);
+  var current = -1;
+  function setCurrent(i) {
+    if (i === current) return;
+    current = i;
+    buttons.forEach(function (b, n) {
+      if (n === i) b.setAttribute("aria-current", "true");
+      else b.removeAttribute("aria-current");
     });
+    position.textContent = JSON.stringify(apps[i].name) + " " + (i + 1) + "/" + apps.length;
+  }
+
+  function go(i) {
+    setCurrent((i + apps.length) % apps.length);
+    slides.scrollTo({ left: current * slides.clientWidth });
+  }
+
+  // Swipes and tabbing scroll natively; update once the scroll settles so it can't fight go().
+  var settle;
+  slides.addEventListener("scroll", function () {
+    clearTimeout(settle);
+    settle = setTimeout(function () { setCurrent(Math.round(slides.scrollLeft / slides.clientWidth)); }, 120);
   });
+
+  buttons.forEach(function (b, i) { b.addEventListener("click", function () { go(i); }); });
+  document.getElementById("prev").addEventListener("click", function () { go(current - 1); });
+  document.getElementById("next").addEventListener("click", function () { go(current + 1); });
+  pretty.addEventListener("keydown", function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    var to = { ArrowLeft: current - 1, ArrowRight: current + 1, Home: 0, End: apps.length - 1 }[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    go(to);
+  });
+  setCurrent(0);
 })();

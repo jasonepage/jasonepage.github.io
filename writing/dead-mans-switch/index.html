@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Building a dead man's switch without a trusted clock · Jason Page</title>
+    <meta name="description" content="How Seal, an open source iOS app, stops a key holder from backdating a claim when there is no server to say what time it is." />
+    <meta name="author" content="Jason Page" />
+    <style>
+      body { max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; font: 17px/1.6 system-ui, sans-serif; color: #1d1a1b; background: #fff; }
+      h1 { line-height: 1.2; margin-bottom: 4px; } h2 { margin-top: 1.8em; border-bottom: 1px solid #ccc; } h3 { margin-bottom: 0; }
+      a { color: #7a2f45; } pre { overflow-x: auto; padding: 14px; background: #f5f1f2; font-size: 14px; line-height: 1.5; }
+      @media print { body { max-width: none; padding: 0; font-size: 10pt; line-height: 1.35; } h2 { margin-top: 1em; } h3 { break-after: avoid; } }
+    </style>
+  </head>
+  <body>
+<h1>Building a dead man's switch without a trusted clock</h1>
+<p>By <a href="https://jasonepage.github.io/">Jason Page</a></p>
+
+<p><a href="https://github.com/jasonepage/Seal">Seal</a> is an iOS app for letters and passwords that should reach your family after you die. If you stop opening the app, someone you chose can start a claim. By default that takes 90 days of silence, then 21 days of warnings, then 14 quiet days. Only then can two of your three key holders tap their keys and release the envelopes.</p>
+
+<p>Every one of those steps depends on time, and Seal runs no server that decides what time it is. The signed record sits in CloudKit, and several phones write to it independently. This is the problem that creates, and what I did about it.</p>
+
+<h2>The attack: a claim dated forty days ago</h2>
+<p>Events in the record are signed. A signature proves who wrote an event, but not when. Some events carry an RFC 3161 timestamp token; without one, all Seal has is the date the author's own phone put there.</p>
+<p>Say the owner has been quiet for 130 days, perhaps on a long trip. A dishonest key holder could open a claim today and date it forty days back, just after the 90 days of silence ran out. The 21 days of warnings and 14 of quiet add up to 35, so every phone would conclude the countdown had already finished. The owner would never have been warned.</p>
+
+<h2>The fix: remember when you first heard</h2>
+<p>Each phone keeps a small table of when it first saw each event. For the kinds of event where a false date could do harm, it uses whichever is later: the claimed time, or its own first sight.</p>
+<pre><code>func timeOf(_ event: EstateEvent) -&gt; Date {
+    let claimed = ReleaseFeed.effectiveTime(event)
+    guard Self.clampedKinds.contains(event.kind),
+          let seen = byEventID[event.id] else { return claimed }
+    return max(claimed, seen)
+}</code></pre>
+<p>A backdated claim now gains nothing. The owner's phone runs the full warning period from the day it learned of the claim. The rule covers claims, key taps, releases, objections and withdrawn objections.</p>
+<p>The owner's check-ins are not covered, on purpose. An owner who backdates their own sign of life threatens nobody.</p>
+
+<h2>The cost: phones can disagree</h2>
+<p>Two phones can hear about the same claim on different days, so they can disagree about whether it is open. I accepted that because of the direction it fails in: a phone that heard late waits longer. It can stall a release, but it does not open one early.</p>
+
+<h2>Keeping the countdown testable</h2>
+<p>The countdown is a pure function. It takes a snapshot of the record and a date, and returns a state. It has no clock, network or storage, so a test can walk through months of silence instantly. The table above lives outside it and only changes the times it is given.</p>
+<p>By default, stopping is deliberately easier than starting. One check-in from the owner voids a claim, and it never needs the hardware key. A living person who lost a key should not be declared dead by their own software.</p>
+
+<h2>What this does not solve</h2>
+<ul>
+<li><strong>It is not a cryptographic time lock.</strong> The countdown is a rule that honest apps obey. Enough key holders, together with the recipient, could agree to ignore it.</li>
+<li><strong>The record can be incomplete.</strong> With no server ordering events, a hidden event only shows up when you compare copies held by different people, or through timestamp tokens.</li>
+<li><strong>Nobody independent has audited Seal.</strong> I built it with heavy use of AI coding tools, and the one design review so far was done by the same assistant that wrote much of the code. That review is what found the backdating problem.</li>
+</ul>
+<p>The code is in <a href="https://github.com/jasonepage/Seal/blob/main/Seal/Estate/FirstSeen.swift">FirstSeen.swift</a> and <a href="https://github.com/jasonepage/Seal/blob/main/Seal/Estate/ReleaseMachine.swift">ReleaseMachine.swift</a>. If you can break it, the <a href="https://github.com/jasonepage/Seal/blob/main/SECURITY.md">security page</a> says how to tell me.</p>
+  </body>
+</html>

@@ -1,9 +1,10 @@
 // Run: node --test
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { execFileSync } from "node:child_process";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const html = readFileSync(root + "index.html", "utf8");
@@ -14,8 +15,9 @@ const apps = [...data.apps, ...data.in_beta];
 test("portfolio JSON has the expected shape", () => {
   assert.ok(data.apps.length > 0 && data.in_beta.length > 0);
   for (const app of apps) {
-    assert.deepEqual(Object.keys(app), ["name", "description", "platform", "link", "screenshots"], app.name);
+    assert.deepEqual(Object.keys(app), ["name", "description", "platform", "tech", "link", "screenshots"], app.name);
     assert.ok(app.platform.length > 0, app.name);
+    assert.ok(app.tech.length > 0, app.name);
     for (const url of Object.values(app.link)) assert.match(url, /^https:\/\//, app.name);
     for (const s of app.screenshots) {
       assert.ok(existsSync(root + s.src), s.src);
@@ -25,18 +27,39 @@ test("portfolio JSON has the expected shape", () => {
 });
 
 const chrome = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
-test("rendered cards read as valid JSON", { skip: !existsSync(chrome) && "Chrome not installed" }, () => {
-  const dom = execFileSync(chrome, ["--headless=new", "--disable-gpu", "--virtual-time-budget=3000", "--dump-dom", "file://" + root + "index.html"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
-  for (const id of ["apps", "in_beta"]) {
-    const section = dom.match(new RegExp(`id="${id}">([\\s\\S]*?)</(main|div)>\\s*(<div class="section-label"|</div>)`))[1];
-    // Visible text only: the closed dropdown's images carry no text, so "screenshots": [3] is what a reader sees.
-    const text = unescape(section.replace(/<\/div>/g, "\n").replace(/<[^>]+>/g, ""));
-    const cards = JSON.parse("[" + text + "]");
-    assert.equal(cards.length, data[id].length, id);
-    cards.forEach((c, i) => {
-      assert.equal(c.name, data[id][i].name);
-      assert.deepEqual(c.link, data[id][i].link);
-      assert.deepEqual(c.screenshots, data[id][i].screenshots.length ? [data[id][i].screenshots.length] : []);
-    });
+const render = (file) => execFileSync(chrome, ["--headless=new", "--disable-gpu", "--virtual-time-budget=5000", "--dump-dom", "file://" + file], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
+const skip = !existsSync(chrome) && "Chrome not installed";
+
+test("rendered cards read as valid JSON with visible screenshots", { skip }, () => {
+  const cards = [...render(root + "index.html").matchAll(/<article[^>]*>([\s\S]*?)<\/article>/g)].map((m) => m[1]);
+  assert.equal(cards.length, apps.length);
+  cards.forEach((card, i) => {
+    // Images carry no text, so the screenshots array reads as [].
+    assert.deepEqual(JSON.parse(unescape(card.replace(/<[^>]+>/g, ""))), { ...apps[i], screenshots: [] });
+    assert.deepEqual([...card.matchAll(/<img src="([^"]+)"/g)].map((m) => m[1]), apps[i].screenshots.map((s) => s.src));
+    assert.doesNotMatch(card, /<details/);
+  });
+});
+
+test("carousel moves by button, index, keyboard and scroll", { skip }, () => {
+  const dir = mkdtempSync(tmpdir() + "/portfolio-");
+  try {
+    const script = `<script>(async () => {
+      const $ = (id) => document.getElementById(id), seen = [];
+      const key = (k, o) => $("slides").dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, ...o }));
+      const log = () => seen.push(document.querySelector("[aria-current]").textContent);
+      $("slides").style.scrollBehavior = "auto";
+      $("next").click(); log(); $("prev").click(); $("prev").click(); log();
+      key("Home"); log(); key("ArrowRight"); key("ArrowRight"); log(); key("ArrowLeft", { altKey: true }); log();
+      key("End"); log(); document.querySelectorAll("#project-index button")[3].click(); log();
+      $("slides").scrollLeft = $("slides").clientWidth * 5;
+      await new Promise((r) => setTimeout(r, 500)); log();
+      document.body.dataset.seen = seen.map((s) => JSON.parse(s)).join("|");
+    })()</script></body>`;
+    writeFileSync(dir + "/t.html", html.replace("<head>", `<head><base href="${pathToFileURL(root)}">`).replace("</body>", () => script));
+    const n = apps.map((a) => a.name);
+    assert.equal(render(dir + "/t.html").match(/data-seen="([^"]*)"/)?.[1], [n[1], n.at(-1), n[0], n[2], n[2], n.at(-1), n[3], n[5]].join("|"));
+  } finally {
+    rmSync(dir, { recursive: true });
   }
 });

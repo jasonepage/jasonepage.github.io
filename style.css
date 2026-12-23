@@ -30,17 +30,17 @@ body {
 #profilePicture,
 #profilePicture img {
   position: relative;
-  width: 96px;
-  height: 96px;
+  width: 72px;
+  height: 72px;
   display: block;
-  margin: 40px auto 20px;
+  margin: 16px auto 12px;
   border-radius: 50%;
   -webkit-tap-highlight-color: transparent;
 }
 
 .json-block {
   color: var(--accentColor);
-  font: 0.95rem/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font: 0.85rem/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   width: fit-content;
   max-width: calc(100% - 32px);
   margin: 0 auto;
@@ -62,9 +62,25 @@ body {
   color: #ce9178;
 }
 
-#links,
-#json-tools {
-  margin-top: 14px;
+/* Side by side when there is room, stacked otherwise. */
+.intro {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  max-width: 1100px;
+  margin: 0 auto 10px;
+}
+
+.intro .json-block {
+  margin: 0;
+}
+
+@media (min-width: 1000px) {
+  .intro {
+    flex-wrap: nowrap;
+    padding: 0 16px;
+  }
 }
 
 .json-block a.s,
@@ -84,16 +100,6 @@ body {
 .json-block a.s:hover,
 .json-block button.s:hover {
   text-decoration-style: solid;
-}
-
-.section-label {
-  color: var(--accentColor);
-  font-size: 0.85rem;
-  font-weight: bold;
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  text-align: center;
-  opacity: 0.7;
-  margin: 30px auto 12px;
 }
 
 #footer {
@@ -703,11 +709,57 @@ body {
 }
 
 /*-------------------------app cards-----------------------*/
-.apps {
-  max-width: 675px;
-  margin: 0 auto;
-  padding: 0 10px;
-  box-sizing: border-box;
+#pretty button {
+  padding: 5px 0;
+}
+
+#pretty button[aria-current] {
+  color: var(--accentColor);
+  text-decoration-style: solid;
+}
+
+#pretty :focus-visible {
+  outline: 2px solid #9cdcfe;
+  outline-offset: 2px;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 10px auto;
+  padding: 4px 14px;
+  white-space: pre;
+}
+
+#position {
+  min-width: 23ch;
+  text-align: center;
+  color: #b5cea8;
+}
+
+#slides {
+  display: flex;
+  max-width: 1000px;
+  margin: 0 auto 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+#slides::-webkit-scrollbar {
+  display: none;
+}
+
+#pretty #slides:focus-visible {
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #slides {
+    scroll-behavior: smooth;
+  }
 }
 
 .app-card {
@@ -716,7 +768,12 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 16px;
   padding: 16px;
-  margin-bottom: 16px;
+  margin: 0 10px;
+  flex: 0 0 calc(100% - 20px);
+  min-width: 0; /* let wide screenshot rows shrink instead of stretching the card */
+  box-sizing: border-box;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
 }
 
 [hidden] {
@@ -749,8 +806,7 @@ body {
   text-decoration-style: solid;
 }
 
-.json-card .n,
-.json-card .p {
+.json-card .n {
   color: #b5cea8;
 }
 
@@ -769,46 +825,45 @@ body {
   border-radius: 10px;
 }
 
-.shots-toggle summary {
-  cursor: pointer;
-  width: fit-content;
-}
-
-.shots-toggle summary:hover .k {
-  text-decoration: underline;
-}
-
-.shots-toggle[open] .shots {
-  margin: 10px 0 4px;
-}
-
 .shots {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: calc((100% - 20px) / 3);
+  display: flex;
+  justify-content: center;
   gap: 10px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-}
-
-.shots::-webkit-scrollbar {
-  display: none;
+  margin: 8px 0;
 }
 
 .shots img {
   display: block;
-  width: 100%;
+  flex: 0 1 180px;
+  min-width: 0;
   height: auto;
   aspect-ratio: 600 / 1304;
   border-radius: 14px;
   background-color: rgba(255, 255, 255, 0.06);
-  scroll-snap-align: start;
 }
 
 @media (max-width: 480px) {
-  .shots {
-    grid-auto-columns: 42%;
+  .json-block,
+  .json-card {
+    font-size: 0.75rem;
+  }
+
+  .json-block {
+    padding: 10px 12px;
+  }
+}
+
+@media (min-width: 800px) {
+  .app-card {
+    display: grid;
+    grid-template-columns: minmax(300px, 1fr) auto;
+    grid-template-rows: 1fr auto;
+    column-gap: 24px;
+  }
+
+  .shots img {
+    flex: none;
+    width: min(180px, 16vw); /* three fit beside the text */
   }
 }
 

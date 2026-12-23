@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jason Page · Resume · New-grad Software Engineer, June 2027</title>
+    <meta name="description" content="Resume of Jason Page: iOS and full-stack developer, 7 apps on the App Store, CS at the University of Oregon, graduating June 2027." />
+    <meta name="author" content="Jason Page" />
+    <style>
+      @page { size: letter; margin: 0; }
+      * { box-sizing: border-box; }
+      :root { --wine: #44222b; --rust: #a4492f; --ink: #221a1c; --soft: #6a5c60; --line: #e4dadc; }
+      body { margin: 0; background: #e9e2e3; color: var(--ink); font: 13px/1.42 "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      a { color: inherit; text-decoration-color: rgba(164, 73, 47, .5); text-underline-offset: 2px; }
+      h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+      .sheet { width: 816px; min-height: 1056px; margin: 28px auto; background: #fff; display: flex; flex-direction: column; box-shadow: 0 12px 40px rgba(68, 34, 43, .22); }
+      header { background: var(--wine); color: #fff; padding: 32px 44px 24px; }
+      .top { display: flex; justify-content: space-between; gap: 24px; align-items: flex-end; }
+      h1 { font-size: 46px; line-height: 1; font-weight: 700; letter-spacing: -.025em; }
+      .role { margin-top: 9px; font-size: 16px; color: #f3c9b8; }
+      .contact { text-align: right; line-height: 1.6; }
+      .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 24px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, .22); }
+      .stats div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+      .stats dt { font-size: 12px; color: #e3d3d6; }
+      .stats dd { font-size: 25px; line-height: 1.15; font-weight: 700; }
+      main { flex: 1; padding: 22px 44px 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+      h2 { font-size: 17px; color: var(--rust); margin-bottom: 10px; }
+      .lead, .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 30px; }
+      .app { display: grid; grid-template-columns: 50px 1fr; gap: 0 13px; align-items: start; break-inside: avoid; }
+      .app img { width: 50px; height: 50px; border-radius: 11.5px; box-shadow: 0 0 0 1px var(--line); }
+      .app h3 { font-size: 16px; line-height: 1.2; }
+      .app h3 span { font-weight: 500; font-size: 13px; color: var(--soft); }
+      .tech { color: var(--rust); font-size: 11.5px; font-weight: 600; margin: 2px 0 3px; }
+      .lead { padding-bottom: 17px; margin-bottom: 17px; border-bottom: 1px solid var(--line); }
+      .foot { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; border-top: 2px solid var(--wine); padding-top: 14px; }
+      .foot h2 { margin-bottom: 5px; }
+      .foot p + p { margin-top: 5px; }
+      .get { display: block; width: fit-content; margin: 24px auto 0; padding: 10px 18px; border-radius: 8px; background: var(--rust); color: #fff; font-weight: 600; text-decoration: none; }
+      @media screen and (max-width: 850px) {
+        .sheet { width: auto; margin: 20px 0 0; }
+        header, main { padding-left: 20px; padding-right: 20px; }
+        .top { display: block; } .contact { text-align: left; margin-top: 16px; }
+        .stats { grid-template-columns: 1fr 1fr; }
+        .lead, .grid, .foot { grid-template-columns: 1fr; }
+        body { font-size: 15px; } .tech { font-size: 13px; }
+      }
+      @media print {
+        body { background: #fff; } .get { display: none; }
+        .sheet { width: 816px; height: 1055px; min-height: 0; margin: 0; box-shadow: none; overflow: hidden; }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="get" href="Jason_Page_Resume.pdf">Download PDF</a>
+    <div class="sheet">
+      <header>
+        <div class="top">
+          <div>
+            <h1>Jason Page</h1>
+            <p class="role">Software engineer, iOS and full stack.<br>New grad, available summer 2027.</p>
+          </div>
+          <p class="contact">
+            <a href="mailto:jasonepage@gmail.com">jasonepage@gmail.com</a><br>
+            <a href="https://jasonepage.github.io/">jasonepage.github.io</a><br>
+            <a href="https://github.com/jasonepage">github.com/jasonepage</a><br>
+            <a href="https://www.linkedin.com/in/jason-page-b244b9233/">linkedin.com/in/jason-page-b244b9233</a><br>
+            Oregon, open to relocating
+          </p>
+        </div>
+        <dl class="stats">
+          <div><dt>solo apps on the App Store</dt><dd>7</dd></div>
+          <div><dt>places on the Nanitch map</dt><dd>16,700+</dd></div>
+          <div><dt>registered Nanitch members</dt><dd>200+</dd></div>
+          <div><dt>GitHub stars on Seal</dt><dd>26</dd></div>
+        </dl>
+      </header>
+      <main>
+        <section>
+          <h2>Apps I designed, built and run</h2>
+          <div class="lead">
+            <article class="app"><img src="../img/seal/icon-v2.webp" alt=""><div>
+              <h3><a href="https://sealmessenger.com/">Seal</a> <span>iOS, <a href="https://github.com/jasonepage/Seal">open source</a></span></h3>
+              <p class="tech">Swift, CryptoKit, CloudKit, passkeys, Secure Enclave</p>
+              <p>Encrypted letters and passwords that open for your family after you go quiet. Splits the key among people you trust, wraps it with X25519 and ML-KEM-768, and <a href="https://jasonepage.github.io/writing/dead-mans-switch/">blocks backdated claims</a> without a trusted clock. The app has no third-party dependencies.</p></div></article>
+            <article class="app"><img src="../img/nanitch/icon-duck.webp" alt=""><div>
+              <h3><a href="https://nanitch.com">Nanitch</a> <span>iOS and web</span></h3>
+              <p class="tech">Swift, MapKit, JavaScript, PostgreSQL, Supabase</p>
+              <p>Real-life side quests at hot springs, saunas, beaches and other places. Built the iPhone app, the website, the import pipeline from OpenStreetMap and the moderation tools behind the map.</p></div></article>
+            <article class="app"><img src="../img/wick/icon-v3.webp" alt=""><div>
+              <h3><a href="https://guesswick.com">Wick</a> <span>iOS and web, <a href="https://github.com/jasonepage/Wick">open source</a></span></h3>
+              <p class="tech">Swift, NaturalLanguage, TypeScript, Hono, Gemini embeddings</p>
+              <p>Daily word game scored by meaning. Ranks each guess by embedding similarity against about ten thousand words. Has live races and five languages, and solo play on iPhone runs on the device.</p></div></article>
+            <article class="app"><img src="../img/pawl/icon-v2.webp" alt=""><div>
+              <h3><a href="https://getpawl.com/">Pawl</a> <span>iOS, <a href="https://github.com/jasonepage/Pawl">open source</a></span></h3>
+              <p class="tech">Swift, FamilyControls, DeviceActivity, CloudKit, FIDO2</p>
+              <p>App blocker you can't undo from your phone alone. Lifting a Screen Time block takes a physical security key or a trusted ally's signed approval, then a waiting period.</p></div></article>
+          </div>
+          <div class="grid">
+            <article class="app"><img src="../img/makmak/icon.webp" alt=""><div>
+              <h3><a href="https://makmak.app">MakMak</a> <span>iOS</span></h3>
+              <p class="tech">SwiftUI, SwiftData, StoreKit, ActivityKit</p>
+              <p>Saves recipes from links, photos and video, then plans meals and builds one grocery list.</p></div></article>
+            <article class="app"><img src="../img/birthed/icon.webp" alt=""><div>
+              <h3><a href="https://birthed.app">Birthed</a> <span>web, iOS beta, <a href="https://github.com/jasonepage/Birthed">open source</a></span></h3>
+              <p class="tech">TypeScript, PostgreSQL, Supabase, SwiftUI</p>
+              <p>A page for every day of the year: 366 pre-built pages fed by a scheduled import worker.</p></div></article>
+            <article class="app"><img src="../img/stargazer/icon.webp" alt=""><div>
+              <h3><a href="https://stargazer-web-api.onrender.com/">Sokobop</a> <span>iOS and web</span></h3>
+              <p class="tech">SwiftUI, SceneKit, GameKit</p>
+              <p>Box-pushing puzzles with a daily challenge and a level editor for sharing your own.</p></div></article>
+            <article class="app"><img src="../img/progressivegin/icon-v3.webp" alt=""><div>
+              <h3><a href="https://progressivegin.com/">Progressive Gin</a> <span>iOS</span></h3>
+              <p class="tech">SwiftUI, StoreKit, standalone Swift game engine</p>
+              <p>Seven-round rummy against computer players. Works offline, with no ads.</p></div></article>
+          </div>
+        </section>
+        <section class="foot">
+          <div>
+            <h2>Education and experience</h2>
+            <p><strong>B.S. Computer Science, University of Oregon</strong><br>Graduating June 2027. Networks, AI software engineering, data center systems.</p>
+            <p><strong>Independent iOS and web developer</strong><br>2024 to present. Design, code, release and support.</p>
+          </div>
+          <div>
+            <h2>Skills</h2>
+            <p><strong>Languages</strong> Swift, TypeScript, JavaScript, Python, C/C++, SQL</p>
+            <p><strong>Platforms</strong> SwiftUI, CloudKit, Screen Time APIs, React, Node.js, PostgreSQL, Supabase, Docker, Cloudflare</p>
+            <p><strong>Workflow</strong> AI-assisted every day with Claude and Gemini, design docs first</p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

@@ -4,20 +4,20 @@
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{ "JSON Page" } · Software Engineer</title>
+    <title>Jason Page · Software Engineer, new grad June 2027 · { "JSON Page" }</title>
 
-    <meta name="description" content="Jason Page, software engineer and iOS developer. Apps: Seal, Nanitch, Wick, MakMak, Pawl, Sokobop, Progressive Gin, Foolproof, Illahee, and Birthed." />
+    <meta name="description" content="Jason Page, software engineer and iOS developer (Swift, SwiftUI, TypeScript). University of Oregon CS, graduating June 2027, seeking new-grad software engineer roles. Apps: Seal, Nanitch, Wick, MakMak, Pawl, Sokobop, Progressive Gin, Foolproof, Illahee, and Birthed." />
     <meta name="author" content="Jason Page" />
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Jason Page · Software Engineer" />
-    <meta property="og:description" content="Software engineer and iOS app developer." />
+    <meta property="og:description" content="iOS and full-stack developer with 7 apps on the App Store. CS, University of Oregon, June 2027. Seeking new-grad software engineer roles." />
     <meta property="og:image" content="https://avatars.githubusercontent.com/u/72579902?v=4" />
     <meta property="og:url" content="https://jasonepage.github.io" />
 
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="Jason Page · Software Engineer" />
-    <meta name="twitter:description" content="Software engineer and iOS app developer." />
+    <meta name="twitter:description" content="iOS and full-stack developer with 7 apps on the App Store. CS, University of Oregon, June 2027. Seeking new-grad software engineer roles." />
     <meta name="twitter:image" content="https://avatars.githubusercontent.com/u/72579902?v=4" />
 
     <link
@@ -43,34 +43,46 @@
       />
     </a>
 
+    <div class="intro">
     <pre id="userName" class="json-block"><code>{
   <span class="k">"name"</span>: <span class="s">"JSON Page"</span>,
   <span class="k">"also_known_as"</span>: <span class="s">"Jason Page"</span>,
   <span class="k">"role"</span>: <span class="s">"Software Engineer"</span>,
+  <span class="k">"education"</span>: <span class="s">"B.S. Computer Science, University of Oregon, June 2027"</span>,
+  <span class="k">"seeking"</span>: <span class="s">"New-grad software engineer roles, starting summer 2027"</span>,
+  <span class="k">"location"</span>: <span class="s">"Oregon, open to relocating"</span>,
+  <span class="k">"skills"</span>: <span class="s">"Swift, SwiftUI, CloudKit, CryptoKit, passkeys, Screen Time APIs, TypeScript, Node.js, PostgreSQL"</span>,
   <span class="k">"parse_error"</span>: <span class="s">"did you mean Jason?"</span>
 }</code></pre>
 
     <pre id="links" class="json-block"><code>{
   <span class="k">"github"</span>: <a class="s" href="https://github.com/jasonepage" target="_blank" rel="noopener">"github.com/jasonepage"</a>,
-  <span class="k">"linkedin"</span>: <a class="s" href="https://www.linkedin.com/in/jason-page-b244b9233/" target="_blank" rel="noopener">"linkedin.com/in/jason-page-b244b9233"</a>
+  <span class="k">"linkedin"</span>: <a class="s" href="https://www.linkedin.com/in/jason-page-b244b9233/" target="_blank" rel="noopener">"linkedin.com/in/jason-page-b244b9233"</a>,
+  <span class="k">"resume"</span>: <a class="s" href="resume/">"jasonepage.github.io/resume"</a>,
+  <span class="k">"writing"</span>: <a class="s" href="writing/dead-mans-switch/">"Building a dead man's switch without a trusted clock"</a>
 }</code></pre>
-
-    <pre id="json-tools" class="json-block" hidden><code>[<button type="button" class="s" id="copy-json">"copy as JSON"</button>, <button type="button" class="s" id="toggle-raw" aria-pressed="false">"view raw"</button>]</code></pre>
-
-    <div id="pretty" hidden>
-      <div class="section-label">"apps": [ ]</div>
-      <main class="apps" id="apps"></main>
-      <div class="section-label">"in_beta": [ ]</div>
-      <div class="apps" id="in_beta"></div>
     </div>
+
+    <main id="pretty" aria-label="Projects" hidden>
+      <nav id="project-index" class="json-block" aria-label="Choose a project"></nav>
+      <div class="controls json-block">[<button type="button" class="s" id="prev" aria-label="Previous project">"prev"</button>] <span id="position" class="n" aria-live="polite"></span> [<button type="button" class="s" id="next" aria-label="Next project">"next"</button>]</div>
+      <div id="slides" role="region" aria-label="Project details, use left and right arrow keys to browse" tabindex="0"></div>
+    </main>
 
     <!-- Source of truth for the page: rendered into JSON cards by json.js, shown as-is without JS. -->
     <pre id="raw" class="raw-json">{
   "name": "JSON Page",
+  "also_known_as": "Jason Page",
   "role": "Software Engineer",
+  "education": "B.S. Computer Science, University of Oregon, June 2027",
+  "seeking": "New-grad software engineer roles, starting summer 2027",
+  "location": "Oregon, open to relocating",
+  "skills": "Swift, SwiftUI, CloudKit, CryptoKit, passkeys, Screen Time APIs, TypeScript, Node.js, PostgreSQL",
   "links": {
     "github": "https://github.com/jasonepage",
-    "linkedin": "https://www.linkedin.com/in/jason-page-b244b9233/"
+    "linkedin": "https://www.linkedin.com/in/jason-page-b244b9233/",
+    "resume": "https://jasonepage.github.io/resume/",
+    "writing": "https://jasonepage.github.io/writing/dead-mans-switch/"
   },
   "contact": "jasonepage@gmail.com",
   "apps": [
@@ -80,6 +92,7 @@
       "platform": [
         "iOS"
       ],
+      "tech": ["Swift", "SwiftUI", "CryptoKit", "CloudKit", "WebAuthn / passkeys", "Secure Enclave"],
       "link": {
         "app_store": "https://apps.apple.com/us/app/seal-digital-legacy-vault/id6779471126",
         "web": "https://sealmessenger.com/"
@@ -98,6 +111,7 @@
         "iOS",
         "Web"
       ],
+      "tech": ["Swift", "SwiftUI", "MapKit", "JavaScript", "PostgreSQL", "Supabase"],
       "link": {
         "app_store": "https://apps.apple.com/app/id6795645844",
         "web": "https://nanitch.com"
@@ -116,6 +130,7 @@
         "iOS",
         "Web"
       ],
+      "tech": ["Swift", "SwiftUI", "NaturalLanguage", "TypeScript", "Node.js", "Hono", "Gemini embeddings"],
       "link": {
         "app_store": "https://apps.apple.com/app/id6777743483",
         "web": "https://guesswick.com"
@@ -133,6 +148,7 @@
       "platform": [
         "iOS"
       ],
+      "tech": ["Swift", "SwiftUI", "SwiftData", "StoreKit", "ActivityKit", "WidgetKit"],
       "link": {
         "app_store": "https://apps.apple.com/app/makmak-save-any-recipe/id6782430587",
         "web": "https://makmak.app"
@@ -158,6 +174,7 @@
       "platform": [
         "iOS"
       ],
+      "tech": ["Swift", "SwiftUI", "FamilyControls", "DeviceActivity", "ManagedSettings", "CloudKit", "FIDO2"],
       "link": {
         "app_store": "https://apps.apple.com/us/app/pawl-commitment-lock/id6783119309",
         "web": "https://getpawl.com/"
@@ -176,6 +193,7 @@
         "iOS",
         "Web"
       ],
+      "tech": ["Swift", "SwiftUI", "SceneKit", "GameKit"],
       "link": {
         "app_store": "https://apps.apple.com/app/id6784056264",
         "web": "https://stargazer-web-api.onrender.com/"
@@ -193,6 +211,7 @@
       "platform": [
         "iOS"
       ],
+      "tech": ["Swift", "SwiftUI", "StoreKit"],
       "link": {
         "app_store": "https://apps.apple.com/us/app/progressive-gin/id6779775743",
         "web": "https://progressivegin.com/"
@@ -210,6 +229,7 @@
       "platform": [
         "Web"
       ],
+      "tech": ["TypeScript", "React", "Fastify", "SQLite", "WebAuthn"],
       "link": {
         "web": "https://foolproofdata.com"
       },
@@ -229,6 +249,7 @@
         "iOS",
         "iPadOS"
       ],
+      "tech": ["Swift", "SwiftUI", "SwiftData", "FoundationModels", "AVFoundation"],
       "link": {
         "web": "https://illahee.app/",
         "testflight": "https://testflight.apple.com/join/dbmrF2FQ"
@@ -247,6 +268,7 @@
         "Web",
         "iOS"
       ],
+      "tech": ["TypeScript", "Swift", "SwiftUI", "PostgreSQL", "Supabase"],
       "link": {
         "web": "https://birthed.app",
         "testflight": "https://testflight.apple.com/join/hzm6Mhhm"
