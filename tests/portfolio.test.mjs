@@ -15,10 +15,14 @@ const apps = [...data.apps, ...data.in_beta];
 test("portfolio JSON has the expected shape", () => {
   assert.ok(data.apps.length > 0 && data.in_beta.length > 0);
   for (const app of apps) {
-    assert.deepEqual(Object.keys(app), ["name", "description", "platform", "tech", "link", "screenshots"], app.name);
+    assert.deepEqual(Object.keys(app), ["name", "description", "platform", "tech", "link", ...(app.video ? ["video"] : []), "screenshots"], app.name);
     assert.ok(app.platform.length > 0, app.name);
     assert.ok(app.tech.length > 0, app.name);
     for (const url of Object.values(app.link)) assert.match(url, /^https:\/\//, app.name);
+    if (app.video) {
+      assert.ok(existsSync(root + app.video.src) && existsSync(root + app.video.poster), app.name);
+      assert.ok(app.video.alt, app.name);
+    }
     for (const s of app.screenshots) {
       assert.ok(existsSync(root + s.src), s.src);
       assert.ok(s.alt, s.src);
@@ -34,8 +38,9 @@ test("rendered cards read as valid JSON with visible screenshots", { skip }, () 
   const cards = [...render(root + "index.html").matchAll(/<article[^>]*>([\s\S]*?)<\/article>/g)].map((m) => m[1]);
   assert.equal(cards.length, apps.length);
   cards.forEach((card, i) => {
-    // Images carry no text, so the screenshots array reads as [].
-    assert.deepEqual(JSON.parse(unescape(card.replace(/<[^>]+>/g, ""))), { ...apps[i], screenshots: [] });
+    // Media carry no text, so the screenshots array reads as [] and the video as {}.
+    assert.deepEqual(JSON.parse(unescape(card.replace(/<[^>]+>/g, ""))), { ...apps[i], ...(apps[i].video && { video: {} }), screenshots: [] });
+    assert.equal(card.match(/<video src="([^"]+)"/)?.[1], apps[i].video?.src);
     assert.deepEqual([...card.matchAll(/<img src="([^"]+)"/g)].map((m) => m[1]), apps[i].screenshots.map((s) => s.src));
     assert.doesNotMatch(card, /<details/);
   });

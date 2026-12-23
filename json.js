@@ -43,11 +43,18 @@
       }).join("") + "</div>" + line(1, "]") + "</div>";
   }
 
+  // Metadata only: the full file waits for play, but clicking the picture works right away.
+  function video(v) {
+    return '<div class="shots-col">' + line(1, '<span class="k">"video"</span>: {') +
+      '<div class="shots"><video src="' + esc(v.src) + '" poster="' + esc(v.poster) + '" aria-label="' + esc(v.alt) +
+      '" width="720" height="1280" controls playsinline preload="metadata"></video></div>' + line(1, "},") + "</div>";
+  }
+
   function card(app) {
-    var keys = Object.keys(app).filter(function (k) { return k !== "screenshots"; });
+    var keys = Object.keys(app).filter(function (k) { return k !== "screenshots" && k !== "video"; });
     return '<article class="app-card json-card" aria-label="' + esc(app.name) + '"><div>' + line(0, "{") +
       keys.map(function (k) { return entry(k, app[k], 1, true); }).join("") + "</div>" +
-      shots(app.screenshots) + line(0, "}") + "</article>";
+      '<div class="media">' + (app.video ? video(app.video) : "") + shots(app.screenshots) + "</div>" + line(0, "}") + "</article>";
   }
 
   var groups = ["apps", "in_beta"];
@@ -71,6 +78,7 @@
   function setCurrent(i) {
     if (i === current) return;
     current = i;
+    slides.querySelectorAll("video").forEach(function (v) { v.pause(); });
     buttons.forEach(function (b, n) {
       if (n === i) b.setAttribute("aria-current", "true");
       else b.removeAttribute("aria-current");
@@ -95,6 +103,7 @@
   document.getElementById("next").addEventListener("click", function () { go(current + 1); });
   pretty.addEventListener("keydown", function (e) {
     if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (e.target.tagName === "VIDEO" && e.target.readyState) return; // the player uses these keys to seek
     var to = { ArrowLeft: current - 1, ArrowRight: current + 1, Home: 0, End: apps.length - 1 }[e.key];
     if (to === undefined) return;
     e.preventDefault();

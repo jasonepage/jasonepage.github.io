@@ -825,6 +825,17 @@ body {
   border-radius: 10px;
 }
 
+.media {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.media > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
 .shots {
   display: flex;
   justify-content: center;
@@ -832,7 +843,8 @@ body {
   margin: 8px 0;
 }
 
-.shots img {
+.shots img,
+.shots video {
   display: block;
   flex: 0 1 180px;
   min-width: 0;
@@ -840,6 +852,10 @@ body {
   aspect-ratio: 600 / 1304;
   border-radius: 14px;
   background-color: rgba(255, 255, 255, 0.06);
+}
+
+.shots video {
+  aspect-ratio: 9 / 16;
 }
 
 @media (max-width: 480px) {
@@ -861,9 +877,18 @@ body {
     column-gap: 24px;
   }
 
-  .shots img {
+  .media > * {
+    flex: none;
+  }
+
+  .shots img,
+  .shots video {
     flex: none;
     width: min(180px, 16vw); /* three fit beside the text */
+  }
+
+  .shots video {
+    width: min(220px, 19.55vw); /* same height as the screenshots */
   }
 }
 
