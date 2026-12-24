@@ -54,7 +54,7 @@
     var keys = Object.keys(app).filter(function (k) { return k !== "screenshots" && k !== "video"; });
     return '<article class="app-card json-card" aria-label="' + esc(app.name) + '"><div>' + line(0, "{") +
       keys.map(function (k) { return entry(k, app[k], 1, true); }).join("") + "</div>" +
-      '<div class="media' + (app.video && app.screenshots.length > 1 ? " many" : "") + '">' + (app.video ? video(app.video) : "") + shots(app.screenshots) + "</div>" + line(0, "}") + "</article>";
+      '<div class="media">' + (app.video ? video(app.video) : "") + shots(app.screenshots) + "</div>" + line(0, "}") + "</article>";
   }
 
   var groups = ["apps", "in_beta"];

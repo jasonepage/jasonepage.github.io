@@ -868,19 +868,6 @@ body {
   aspect-ratio: 9 / 16;
 }
 
-@media (max-width: 799px) {
-  /* Screenshots two to a row beside the video, so the card gets no taller. */
-  .many .shots {
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .many .shots img {
-    flex: 0 1 calc(50% - 4px);
-    max-width: 86px;
-  }
-}
-
 @media (max-width: 480px) {
   .json-block,
   .json-card {
@@ -907,20 +894,11 @@ body {
   .shots img,
   .shots video {
     flex: none;
-    width: min(180px, 16vw); /* three fit beside the text */
+    width: min(180px, 16vw);
   }
 
   .shots video {
     width: min(220px, 19.55vw); /* same height as the screenshots */
-  }
-
-  /* A video plus several screenshots: smaller, so they still fit beside the text. */
-  .many .shots img {
-    width: min(138px, 11vw);
-  }
-
-  .many .shots video {
-    width: min(169px, 13.45vw);
   }
 }
 
