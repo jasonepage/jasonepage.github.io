@@ -41,7 +41,7 @@ test("rendered cards read as valid JSON with visible screenshots", { skip }, () 
     // Media carry no text, so the screenshots array reads as [] and the video as {}.
     assert.deepEqual(JSON.parse(unescape(card.replace(/<[^>]+>/g, ""))), { ...apps[i], ...(apps[i].video && { video: {} }), screenshots: [] });
     assert.equal(card.match(/<video src="([^"]+)"/)?.[1], apps[i].video?.src);
-    if (apps[i].video) assert.match(card, /<video[^>]* muted[^>]* loop[^>]* playsinline/);
+    if (apps[i].video) assert.match(card, /<video[^>]* loop[^>]* playsinline/);
     assert.deepEqual([...card.matchAll(/<img src="([^"]+)"/g)].map((m) => m[1]), apps[i].screenshots.map((s) => s.src));
     assert.doesNotMatch(card, /<details/);
   });
@@ -70,6 +70,43 @@ test("carousel moves by button, index, keyboard and scroll", { skip }, () => {
     const dom = render(dir + "/t.html");
     assert.match(dom, /data-rotate="(true|false)\|false"/); // moving by hand stops auto rotate
     assert.equal(dom.match(/data-seen="([^"]*)"/)?.[1], [n[1], n.at(-1), n[0], n[2], n[2], n.at(-1), n[3], n[5]].join("|"));
+  } finally {
+    rmSync(dir, { recursive: true });
+  }
+});
+
+test("videos ask for sound, fall back to muted, and remember a visitor's mute", { skip }, () => {
+  const dir = mkdtempSync(tmpdir() + "/portfolio-");
+  try {
+    // A stand-in player: sound is refused until "allowed", as in a real browser before the first click.
+    const fake = `<script>
+      let allowed = false, show; // show(video, isIntersecting): headless Chrome's fake clock doesn't run observers reliably
+      window.IntersectionObserver = class {
+        constructor(cb) { show ??= (target, isIntersecting) => cb([{ target, isIntersecting }]); }
+        observe() {}
+      };
+      const on = new WeakSet(), P = HTMLMediaElement.prototype;
+      Object.defineProperty(P, "paused", { get() { return !on.has(this); } });
+      P.pause = function () { on.delete(this); };
+      P.play = function () {
+        if (!this.muted && !allowed) return Promise.reject(new DOMException("", "NotAllowedError"));
+        on.add(this);
+        return Promise.resolve();
+      };
+    </script>`;
+    const script = `<script>(async () => {
+      const wait = () => new Promise((r) => setTimeout(r, 100)), seen = [];
+      const [a, b] = document.querySelectorAll("video");
+      const log = (v) => seen.push((v.paused ? "paused" : "playing") + (v.muted ? " muted" : " sound"));
+      show(a, true); await wait(); log(a);
+      allowed = true; document.body.click(); await wait(); log(a);
+      a.muted = true; await wait(); document.body.click(); await wait(); log(a);
+      show(a, false); show(b, true); await wait(); log(a); log(b);
+      document.body.dataset.sound = seen.join("|");
+    })()</script></body>`;
+    writeFileSync(dir + "/t.html", html.replace("<head>", () => `<head><base href="${pathToFileURL(root)}">` + fake).replace("</body>", () => script));
+    const dom = render(dir + "/t.html");
+    assert.equal(dom.match(/data-sound="([^"]*)"/)?.[1], "playing muted|playing sound|playing muted|paused muted|playing muted");
   } finally {
     rmSync(dir, { recursive: true });
   }

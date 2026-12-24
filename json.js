@@ -43,11 +43,11 @@
       }).join("") + "</div>" + line(1, "]") + "</div>";
   }
 
-  // Metadata only: the full file waits until the video is on screen. Browsers only autoplay muted video.
+  // Metadata only: the full file waits until the video is on screen.
   function video(v) {
     return '<div class="shots-col">' + line(1, '<span class="k">"video"</span>: {') +
       '<div class="shots"><video src="' + esc(v.src) + '" poster="' + esc(v.poster) + '" aria-label="' + esc(v.alt) +
-      '" width="720" height="1280" controls muted loop playsinline preload="metadata"></video></div>' + line(1, "},") + "</div>";
+      '" width="720" height="1280" controls loop playsinline preload="metadata"></video></div>' + line(1, "},") + "</div>";
   }
 
   function card(app) {
@@ -116,14 +116,48 @@
 
   // Play whichever video is at least half on screen; people who ask for less motion press play themselves.
   var calm = matchMedia("(prefers-reduced-motion: reduce)");
+  var videos = Array.from(slides.querySelectorAll("video"));
+  var sound = true; // until the visitor mutes a video
+  function setMuted(v, m) {
+    v.autoMuted = m;
+    v.muted = m;
+  }
+  // Browsers block sound until the visitor clicks or presses a key: play muted until then.
+  function play(v) {
+    setMuted(v, !sound);
+    v.play().catch(function (err) {
+      if (err.name !== "NotAllowedError" || v.muted) return; // scrolled away, or blocked even muted, e.g. Low Power Mode: controls remain
+      setMuted(v, true);
+      v.play().catch(function () {});
+    });
+  }
+  ["click", "keydown"].forEach(function (type) {
+    document.addEventListener(type, function (e) {
+      if (!sound || e.target.tagName === "VIDEO") return; // the player's own mute button decides
+      videos.forEach(function (v) { if (!v.paused && v.muted) play(v); });
+    });
+  });
+  // No music from a tab nobody is looking at.
+  var resume = [];
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) {
+      resume = videos.filter(function (v) { return !v.paused; });
+      resume.forEach(function (v) { v.pause(); });
+    } else resume.forEach(play);
+  });
   var watcher = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       if (!e.isIntersecting) e.target.pause();
-      else if (!calm.matches) e.target.play().catch(function () {}); // blocked, e.g. Low Power Mode: controls remain
+      else if (!calm.matches) play(e.target);
     });
   }, { threshold: 0.5 });
-  slides.querySelectorAll("video").forEach(function (v) {
-    v.muted = true;
+  videos.forEach(function (v) {
+    setMuted(v, false);
+    v.addEventListener("volumechange", function () {
+      if (v.muted === v.autoMuted) return; // our change, not theirs
+      v.autoMuted = v.muted;
+      sound = !v.muted;
+    });
     watcher.observe(v);
   });
 
